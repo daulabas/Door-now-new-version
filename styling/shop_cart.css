@@ -1,0 +1,16 @@
+#shop_cart{
+    display: flex;
+    border-radius: 22px;
+    width: 100px;
+    height: 50px;
+    background: #fbf9f9;
+    box-shadow: 0, 4px ,12px rgba(#0c31ff, .16);
+    position:fixed;
+    z-index: 10;
+    bottom: 20px;
+    right: 30px;
+    border: 0px;
+    font-size: 30px;
+    justify-content: center;;
+    align-items: center;
+}

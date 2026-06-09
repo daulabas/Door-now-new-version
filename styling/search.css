@@ -1,0 +1,48 @@
+@import url(https://fonts.googleapis.com/css?family=Open+Sans);
+
+
+.search {
+    width: 100%;
+    position: relative;
+    display: flex;
+}
+
+.searchTerm {
+    width: 90%;
+    border: 3px solid #baffa7;
+    border-right: none;
+    padding: 5px;
+    height: 20px;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+    color: #414141;
+}
+
+.searchTerm:focus {
+    color: #181818;
+}
+
+#searchButton {
+    width: 40px;
+    height: 36px;
+    border: 1px solid #baffa7;
+    background: #baffa7;
+    text-align: center;
+    color: #fff;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/*Resize the wrap to see the search bar change!*/
+.wrap {
+    width: 80%;
+    position: absolute;
+    display: flex;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);    
+    transition: all 1s ease;
+    flex-direction: row;
+    z-index:10;
+}

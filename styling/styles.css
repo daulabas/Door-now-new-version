@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('search.css');
+@import url('bottom_button.css');
+
+#viewport {
+    min-width: 100%;
+    width: auto;
+    min-height: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    /*background-image: url("https://i.ibb.co.com/DDvY3rsb/Screenshot-2026-05-31-at-21-44-37.png");*/
+    background-color: rgb(235, 255, 226);
+    background-size: cover;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.door-card {
+    width: 30vw;
+    min-width: 200px;
+    height: 200px;
+    padding:5px;
+    background-color: transparent;
+    box-shadow: 0px 10px 30px rgb(0, 0, 0, 0.5);
+    background: #ffffff;
+    flex-shrink: 0;
+    transform: scale(0.95);
+    opacity: 1;
+    transition: all 3s ease;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Inter';
+    font-weight: 100;
+    text-align: center;
+    padding-bottom: 0px;
+}
+
+#deck-container {
+    margin-top: 140px;
+    display: grid;
+    min-height: 100vh;
+    transition: all 2s ease;
+    grid-template-columns: auto auto;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+#active {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.arrow_left {
+    height: 100vh;
+    width: 30vw;
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.arrow_right {
+    height: 100vh;
+    width: 30vw;
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.text_s1 {
+    margin-bottom:0px;
+    color: black;
+    font-size: 10px;
+    font-weight: 100;
+}
+
+.arrows-container {
+    padding-top: 300px;
+    display: flex;
+    height: 50vh;
+    width: 100%;
+    position: absolute;
+    justify-content: space-between;
+}
+
+.info_text {
+    font-size: 10px;
+    color: rgb(121, 111, 111);
+}
+
+.info_who {
+    font-size: 10px;
+    color: rgb(121, 111, 111);
+}
+
+.stock {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+@media (width > 1000px) {
+    .door-card {
+        width: 50vw;
+        max-width: 400px;
+        height: 250px;    
+        padding: 10px;
+        transform:scale(0.85);
+    }
+
+    /*.info-text{
+
+    }
+    .info_who{
+
+    }
+    .text-container{
+
+    }*/
+    .stock {
+        font-size: 20px;
+        font-weight: 500;
+    }
+
+    .info_text {
+        font-size: 15px;
+    }
+
+    .info_who {
+        font-size: 15px;
+    }
+
+    .text-container {
+        font-size: 15px;
+    }
+
+    .text_s1 {
+        font-size: 15px;
+        margin-bottom: 0px;
+    }
+    .wrap {
+            width: 30%;
+ }
+    #deck-container
+    {
+            grid-template-columns: auto auto auto;
+    }
+
+}
+@media (width < 500px)
+{
+    #deck-container {
+            grid-template-columns: auto;
+            align-items: center;
+            min-width:100%;
+            justify-content: center;
+    }
+    .door-card {
+    width: 70vw;
+    max-width: 400px;
+    height: 175px;    
+    padding: 10px;
+    transform:scale(0.85);
+    }
+
+}
+#navbar
+{
+    width: 100%;
+    height: 20vh;
+    position:fixed;
+    border-radius: 17px;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+
+    flex-direction: column-reverse;
+    z-index:10;
+}
+.badge-tag{
+    height: 5vh;
+    border-radius: 17px;
+    background-color: rgb(210, 243, 241);
+    border: 0px;
+    font-family: 'Inter' ;
+    font-size: 7;
+    opacity: 1;
+    transform:scale(0.85);
+    transition: all 1s ease;
+}
+.badge-tag-clicked{
+    height: 5vh;
+    border-radius: 17px;
+    background-color: rgb(17, 143, 130);
+    border: 0;
+    color: white;
+    font-family: 'Inter';
+    opacity: 1;
+    transform: scale(1);
+    transition: all 1s ease;
+}
+.tag_wrap{
+        width: 10vhs;
+        height: 7vh;
+        border-radius: 17px;
+        display: flex;
+        align-items: center;
+        order: 0;
+}
+.homeButton{
+    width: 40px;
+    height: 36px;
+    font-size: 25px;
+    background-color: transparent;
+    border: 0px;   
+}

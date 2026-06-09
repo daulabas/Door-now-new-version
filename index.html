@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./styling/styles.css">
+    <link rel="stylesheet" href="./styling/bottom_button.css">
+    <link rel="stylesheet" href="./styling/search.css">
+    <link rel="stylesheet" href="./styling/quantity.css">
+    <link rel="stylesheet" href="./styling/shop_cart.css">
+    <link rel="stylesheet" href="./styling/shop_cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+    <div id="viewport">
+        <div id='navbar'>
+            <div class="wrap">
+                <button class = "homeButton">🏠</button>    
+                <div class="search">
+                    <input type="text" class="searchTerm" placeholder="Что вы ищите?">
+                    <button type="submit" id="searchButton">
+                        <i class="fa fa-search" style="color: white;"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="tag_wrap">
+                        <button class="badge-tag" id ="badge-tag-1"> От 100</button>
+                        <button class="badge-tag" id ="badge-tag-2"> От 50</button>
+                        <button class="badge-tag" id ="badge-tag-3"> От 10</button>
+             </div>
+         </div>
+        <div id = 'shop_cart'>
+            <span>🛒</span>
+        </div>
+        <div id='deck-container'>
+
+        </div>
+        </div>
+        
+    <script type="module" src = './javascript/main.js'></script>
+    <script src='./javascript/filter.js'></script>
+    <script src='./javascript/quantity_count.js'></script>
+
+</body>
+
+</html>
