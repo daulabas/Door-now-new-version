@@ -1,7 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import url('search.css');
 @import url('bottom_button.css');
-
+                :root {
+                    --primary: #4f46e5;
+                    --primary-dark: #4338ca;
+                    --secondary: #f8fafc;
+                    --dark: #1e293b;
+                    --light: #f1f5f9;
+                    --gray: #94a3b8;
+                    --success: #10b981;
+                    --danger: #ef4444;
+                    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+                    --radius: 8px;
+                }
 #viewport {
     min-width: 100%;
     width: auto;
@@ -10,7 +21,7 @@
     display: flex;
     align-items: center;
     /*background-image: url("https://i.ibb.co.com/DDvY3rsb/Screenshot-2026-05-31-at-21-44-37.png");*/
-    background-color: rgb(235, 255, 226);
+    background-color: rgb(255, 255, 255);
     background-size: cover;
     flex-direction: column;
     justify-content: space-between;
@@ -33,8 +44,8 @@ html, body {
     flex-shrink: 0;
     transform: scale(0.95);
     opacity: 1;
-    transition: all 3s ease;
-    border-radius: 40px;
+    transition: all 1s ease;
+    border-radius: 30px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -59,34 +70,12 @@ html, body {
     opacity: 1;
 }
 
-.arrow_left {
-    height: 100vh;
-    width: 30vw;
-    background-color: transparent;
-    border-color: transparent;
-}
-
-.arrow_right {
-    height: 100vh;
-    width: 30vw;
-    background-color: transparent;
-    border-color: transparent;
-}
 
 .text_s1 {
     margin-bottom:0px;
     color: black;
     font-size: 10px;
     font-weight: 100;
-}
-
-.arrows-container {
-    padding-top: 300px;
-    display: flex;
-    height: 50vh;
-    width: 100%;
-    position: absolute;
-    justify-content: space-between;
 }
 
 .info_text {
@@ -178,7 +167,6 @@ html, body {
     display: flex;
     flex-shrink: 0;
     align-items: center;
-
     flex-direction: column-reverse;
     z-index:10;
 }
@@ -218,4 +206,23 @@ html, body {
     font-size: 25px;
     background-color: transparent;
     border: 0px;   
+}
+.add-to-cart {
+    width: 50%;
+    padding: 12px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    }
+    .add-to-cart:hover {
+        background-color: var(--primary-dark);
+    }
+.door-card:hover {
+            transform: translateY(-4px);
+            transform: scale(1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }

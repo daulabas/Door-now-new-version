@@ -33,12 +33,16 @@
     font-family: 'Inter';
 }
 .iterators {
-    width: 20px;
-    height: 20px;
-    background-color: rgb(192, 192, 192);
-    color: white;
-    border: 0px;
-        border-radius: 5px;
+    background-color: var(--light);
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 @media (width > 1000)
 {

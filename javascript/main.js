@@ -1,5 +1,5 @@
 import {filtering, card_reset, filter_q} from './filter.js';
-const SHEET_ID = "1gxIEXafwyQTmPPKTBAe2nNDZXhb-OALC856RfXe_Lag";
+const SHEET_ID = "1bmWP4o8toF1bbPv-gTrroM51RtShq6TF2rg3_Kz8Nug";
 const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`;
 /*export */let carde = [];
 let length;
@@ -16,6 +16,7 @@ let mo_clicked_two = false;
 let mo_clicked_three = false;
 
 let row_i = 7;
+
 const mo_one = document.getElementById('badge-tag-1');
 mo_one?.addEventListener('click', () =>{
     if(( mo_clicked_three || mo_clicked_two) == false)
@@ -94,6 +95,15 @@ button3.addEventListener(
 });
 }
 
+export const cartIcon = document.getElementById('cartIcon');
+export const cartSidebar = document.getElementById('cartSidebar');
+export const closecart = document.getElementById('closeCart');
+export const overlay = document.getElementById('overlay');
+export const cartItems = document.getElementById('cartItems');
+export const emptyCartMessage = document.getElementById('emptyCartMessage');
+export const cartTotalElement = document.getElementById('cartTotal');
+export const checkoutBtn = document.getElementById('checkoutBtn');
+export const notification = document.getElementById('notification');
 fetch(url)
     .then(res =>{
         return res.text();
@@ -115,6 +125,7 @@ fetch(url)
             const production = production_name;
             const in_stock = row.c[5]?.v ||  "Неизвестно";
             let category = "Прочее";
+            row_i++;
             if(mainf == "Неизвестно"){return;}
 
             let lower_mainf = mainf.toLowerCase();
@@ -139,8 +150,8 @@ fetch(url)
             const decreamenter = document.createElement('button');
             const bron = document.createElement('button');
 
-            bron.className = 'bron_button';
-            bron.textContent = "Забронировать: "
+            bron.className = 'add-to-cart';
+            bron.textContent = "Добавить в корзину:"
 
             increamenter.textContent = '+';
             decreamenter.textContent= '-';
@@ -193,8 +204,8 @@ fetch(url)
 
             if(index == 0)
             {card.id = "active";}
-            if(in_stock > 0){sklad_q.style.color = "rgb(123, 246, 112)"; }
-            else{sklad_q.style.color = "rgb(255, 110, 110)"; }
+            if(in_stock > 0){sklad_q.style.color = "rgb(150, 255, 141)"; }
+            else{sklad_q.style.color = "rgb(255, 149, 149)"; }
             
             const prod = {
                 articule: articule, 
@@ -206,12 +217,11 @@ fetch(url)
                 in_stock,
                 unit
             };
-            main_info.push(prod);
-            card.dataset.userid = main_info.length - 1;
-            increamenter.dataset.userid = main_info.length - 1;
-            decreamenter.dataset.userid = main_info.length - 1;
-            input_count.dataset.userid = main_info.length - 1;
-            console.log(card.dataset.userID);
+            main_info[row_i] = prod;
+            card.dataset.userid = row_i;
+            increamenter.dataset.userid = row_i;
+            decreamenter.dataset.userid = row_i;
+            input_count.dataset.userid = row_i;
             length = main_info.length;
         })
 

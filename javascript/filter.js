@@ -13,7 +13,6 @@ export function filtering(str_value)
     let salam = new Fuse(main_info, options);
     result = salam.search(str_value);
     /*  const result = main_info.search(str_value);*/
-    console.log(result);
     for(let i =0; i < result.length; i++)
     {index_result.push(result[i].refIndex);}
     class_changer();
@@ -21,7 +20,7 @@ export function filtering(str_value)
 }
 function class_changer()
 {
-    const all_card = document.querySelectorAll('[data-userid]');
+    const all_card = document.querySelectorAll('.door-card');
     all_card.forEach(card => {
     const cardId = card.getAttribute('data-userid');
     if(index_result.includes(Number((cardId - 1) + 1)) == true)
@@ -30,7 +29,7 @@ function class_changer()
     }
     else{card.style.display = 'none';}
     })
-    console.log(result);
+    console.log(index_result);
     result = [];
     index_result = [];
 }

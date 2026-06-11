@@ -1,19 +1,21 @@
+import {cart_adding, current_cart, cart_render, removeFromcart} from './product_cart.js';
+import {notification} from './main.js'
 document.body.addEventListener('click', (event) => {
-    dos = event.target;
+    let dos = event.target;
     if(dos.className == 'iterators')
     {
-        console.log(1);
+        const card = dos.parentElement.parentElement.parentElement;
         const number_user_id = dos.dataset.userid;
-        const card = document.querySelector(`[data-userid="${number_user_id}"]`);
         const ic = card.querySelector('.ic');
         const regExp = /Количество: (?<count>\-?\d+)/g;
         const quantity = card.querySelector('.stock').textContent;
         let max = 0;
-        //parsing the max count
+        if(card.className == 'door-card'){
         for(const match of quantity.matchAll(regExp))
+        {max = Number(match.groups.count);}}
+        else if(card.className == 'cart-item')
         {
-            max = Number(match.groups.count);
-        }
+            max = Number(quantity);}
         if(dos.textContent =='+')
         {
             if(ic.value < max)
@@ -29,25 +31,16 @@ document.body.addEventListener('click', (event) => {
             }
         }
     }
-    else if(dos.className == 'bron_button')
+    else if(dos.id == 'checkoutBtn')
     {
-        console.log(1222);
-        const grand_father = dos.parentElement.parentElement;
-        const number_user_id = grand_father.dataset.userid;
-        const card = document.querySelector(`[data-userid="${number_user_id}"]`);
-        const ic = card.querySelector('.ic');
-        const regExp = /Количество: (?<count>\-?\d+)/g;
-        const quantity = card.querySelector('.stock').textContent;
-        const value = ic.value;
-        const info = grand_father.querySelector('.info_text').textContent.replace(/\s+/g, ' ').trim();
-        console.log(info, value);
         const webAppUrl = "https://script.google.com/macros/s/AKfycbyMgj2riULa6XA7ozSeLFZ2G6c6IIOGBoYc4SuMvgkjiFABodPeKGmMFTFgSOjJ8pgJHA/exec";
+        current_cart.forEach(element => {
         const orderData = {
-            id: info,
-            quantity: value
+            info: element.info,
+            quantity: element.value,
+            id: element.number_user_id
         };
         console.log(JSON.stringify(orderData));
-        console.log(card);
         fetch(webAppUrl, {
             method: 'POST',
             headers: {
@@ -61,37 +54,78 @@ document.body.addEventListener('click', (event) => {
         .catch(err => {
             console.error("Ошибко отправки", err);
         })
-       /* fetch(webAppUrl, {
-
-        })*/
+        });
+    }
+    else if(dos.className == 'add-to-cart')
+    {
+        showNotification();
+        console.log(1);
+        const grand_father = dos.parentElement.parentElement;
+        const number_user_id = grand_father.dataset.userid;
+        const card = document.querySelector(`[data-userid="${number_user_id}"]`);
+        const ic = card.querySelector('.ic');
+        const regExp = /Количество: (?<count>\-?\d+)/g;
+        const quantity = card.querySelector('.stock').textContent;
+        let max = 0;
+        for(const match of quantity.matchAll(regExp))
+        {
+            max = Number(match.groups.count);
+        }
+        const value = Number(ic.value);
+        const info = grand_father.querySelector('.info_text').textContent.replace(/\s+/g, ' ').trim();
+        cart_adding({info, value, number_user_id, max});
+    }
+    else if(dos.className == 'fas fa-trash')
+    { 
+     const number = dos.parentElement.dataset.id;
+     removeFromcart(number);
     }
 }
 );
 
 document.body.addEventListener('input', (event) => {
-    dos = event.target;
+    let dos = event.target;
     if(dos.className == 'ic')
     {
+        let card = [];
+        console.log(dos.parentElement.className);
         const number_user_id = dos.dataset.userid;
-        const card = document.querySelector(`[data-userid="${number_user_id}"]`);
+        if(dos.parentElement.className === "cart-item-actions")
+        {
+            card = dos.parentElement;
+        }
+        else{
+        card = document.querySelector(`[data-userid="${number_user_id}"]`);
+        }
         const ic = card.querySelector('.ic');
         console.log(card);
         const regExp = /Количество: (?<count>\-?\d+)/g;
-        const quantity = card?.querySelector('.stock').textContent;
-        let max = 0;
+        const quantity = Number(card?.querySelector('.stock').textContent);
+        let max = quantity;
         if(quantity){
         //parsing the max count
+        if(card.className != "cart-item-actions"){
         for(const match of quantity.matchAll(regExp))
         {
             max = Number(match.groups.count);
         }
+        }
         if(Number(ic.value) > max)
         {
+            console.log(68);
             ic.value = max;
         }
     }
     }
 })
+function showNotification()
+{
+    console.log(1222);
+    notification.classList.add('active');
+    setTimeout(() => {
+        notification.classList.remove('active');
+    }, 3000);
+}
 /*
 function plus_minus(counter, max, x)
 {
